@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toscani Creative Studio - Creative Director & Multiskilled Digital Artist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #0891b2;
+            --accent-light: #22d3ee;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --border: #2a2a2a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 120px 32px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 160px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-description {
+            font-size: clamp(18px, 2vw, 22px);
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-tags {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(8, 145, 178, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 64px;
+            max-width: 700px;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .expertise-card {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .expertise-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .expertise-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .expertise-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .visual-card {
+            aspect-ratio: 4/3;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .visual-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .visual-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--bg-card), var(--secondary));
+        }
+
+        .visual-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .visual-card:hover .visual-overlay {
+            opacity: 1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .feature-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .portfolio-category {
+            margin-bottom: 80px;
+        }
+
+        .portfolio-category h3 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            margin-top: 32px;
+        }
+
+        .about-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .contact-intro h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .contact-intro p {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .contact-method {
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .contact-method-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .contact-method a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            padding: 48px 32px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 73px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 24px;
+                gap: 24px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            section {
+                padding: 100px 24px 60px;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-form {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">TOSCANI</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </nav>
+
+    <section id="accueil" class="hero">
+        <div class="hero-subtitle">TOSCANI CREATIVE STUDIO</div>
+        <h1 class="hero-title">Creative Director &<br>Multiskilled Digital Artist</h1>
+        <p class="hero-description">Directeur créatif et expert multidisciplinaire spécialisé dans le branding premium, le design digital, la 3D, l'UI/UX, la vidéo et l'intelligence artificielle.</p>
+        <p class="hero-tags">Branding • Digital Art • 3D • UI/UX • Video • AI • Education</p>
+        <div class="btn-group">
+            <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+            <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Mes domaines d'expertise</h2>
+        <p class="section-subtitle">Une approche multidisciplinaire pour des projets créatifs d'exception</p>
+
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <div class="expertise-icon">🎨</div>
+                <h3>Branding & Identité</h3>
+                <p>Création d'identités visuelles fortes et cohérentes pour marques premium</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">✨</div>
+                <h3>Illustration & Digital Art</h3>
+                <p>Artwork digital sur-mesure, portraits stylisés et concepts visuels uniques</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">🎮</div>
+                <h3>3D & Game Assets</h3>
+                <p>Modélisation 3D, environnements stylisés et assets pour jeux vidéo</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">💻</div>
+                <h3>UI/UX & Design Web</h3>
+                <p>Interfaces modernes, expériences utilisateur optimisées et designs responsifs</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">🎬</div>
+                <h3>Montage Vidéo & Motion</h3>
+                <p>Édition vidéo professionnelle, motion design et contenus dynamiques</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">🤖</div>
+                <h3>IA Créative</h3>
+                <p>Workflows IA, génération d'images et automatisation créative innovante</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-icon">📚</div>
+                <h3>Éducation & Formation</h3>
+                <p>Programmes pédagogiques multilingues, ateliers et formations créatives</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Sélection visuelle</h2>
+        <div class="visual-grid">
+            <div class="visual-card">
+                <div class="visual-placeholder">🎨</div>
+                <div class="visual-overlay">
+                    <h3>Portrait Stylisé</h3>
+                </div>
+            </div>
+            <div class="visual-card">
+                <div class="visual-placeholder">✨</div>
+                <div class="visual-overlay">
+                    <h3>Creative Vision</h3>
+                </div>
+            </div>
+            <div class="visual-card">
+                <div class="visual-placeholder">🌄</div>
+                <div class="visual-overlay">
+                    <h3>Concept Art Paysage</h3>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Pourquoi travailler avec moi</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🌍</div>
+                <h3>Vision Internationale</h3>
+                <p>Multilingue FR / EN / UA / RU / IT</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💎</div>
+                <h3>Approche Premium</h3>
+                <p>Design moderne et haut de gamme</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <h3>Multiskills</h3>
+                <p>Créer, enseigner et diriger</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3>Excellence</h3>
+                <p>Rapidité, précision, sens du détail</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 80px;">
+            <h2 class="section-title">Prêt à créer quelque chose d'unique ?</h2>
+            <p class="section-subtitle" style="margin: 16px auto 32px;">Donnons vie à vos projets créatifs ensemble</p>
+            <a href="#contact" class="btn btn-primary">Contactez-moi</a>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <p class="section-subtitle">Une sélection de mes travaux créatifs</p>
+
+        <div class="portfolio-category">
+            <h3>Digital Art & Illustration</h3>
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <div class="visual-placeholder">👤</div>
+                    <div class="visual-overlay">
+                        <h3>Portrait Stylisé</h3>
+                        <p>Semi-réaliste, style cinématique</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">📐</div>
+                    <div class="visual-overlay">
+                        <h3>Affiche Graphique</h3>
+                        <p>Design minimaliste moderne</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🎬</div>
+                    <div class="visual-overlay">
+                        <h3>Concept Art</h3>
+                        <p>Environnement cinématique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-category">
+            <h3>3D & Game Assets</h3>
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <div class="visual-placeholder">🏠</div>
+                    <div class="visual-overlay">
+                        <h3>Maison Low-Poly</h3>
+                        <p>Style cartoon, optimisé jeux</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🔮</div>
+                    <div class="visual-overlay">
+                        <h3>Objet 3D Futuriste</h3>
+                        <p>Design sci-fi, textures PBR</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🏝️</div>
+                    <div class="visual-overlay">
+                        <h3>Île Flottante</h3>
+                        <p>Environnement stylisé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-category">
+            <h3>UI/UX & Design</h3>
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <div class="visual-placeholder">📱</div>
+                    <div class="visual-overlay">
+                        <h3>Interface Mobile</h3>
+                        <p>App moderne, UX optimisée</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🌐</div>
+                    <div class="visual-overlay">
+                        <h3>Landing Page</h3>
+                        <p>Design web responsive</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🎨</div>
+                    <div class="visual-overlay">
+                        <h3>Identité Visuelle</h3>
+                        <p>Branding minimaliste</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-category">
+            <h3>Vidéo & IA</h3>
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <div class="visual-placeholder">⏱️</div>
+                    <div class="visual-overlay">
+                        <h3>Timeline Montage</h3>
+                        <p>Édition vidéo pro</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">🤖</div>
+                    <div class="visual-overlay">
+                        <h3>Portrait IA</h3>
+                        <p>Génération futuriste</p>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <div class="visual-placeholder">⚙️</div>
+                    <div class="visual-overlay">
+                        <h3>Workflow IA</h3>
+                        <p>Automatisation créative</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">À propos</h2>
+        <p class="section-subtitle">Créatif international passionné par l'innovation visuelle</p>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Qui je suis</h3>
+                <p>Je suis un créatif international passionné par la narration visuelle, la technologie et l'éducation. Mon travail combine design, 3D, vidéo, IA et pédagogie pour créer des expériences modernes, esthétiques et accessibles.</p>
+
+                <h3>Ma vision</h3>
+                <p>Créer des contenus qui inspirent, enseignent et transforment. Je crois en une approche premium, structurée et orientée résultat.</p>
+
+                <h3>Langues</h3>
+                <div class="tags-list">
+                    <span class="tag">🇫🇷 Français</span>
+                    <span class="tag">🇬🇧 Anglais</span>
+                    <span class="tag">🇺🇦 Ukrainien</span>
+                    <span class="tag">🇷🇺 Russe</span>
+                    <span class="tag">🇮🇹 Italien</span>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h3>Valeurs</h3>
+                <p>Mon approche repose sur des valeurs fortes qui guident chaque projet :</p>
+                <div class="tags-list">
+                    <span class="tag">✨ Créativité</span>
+                    <span class="tag">🎯 Précision</span>
+                    <span class="tag">🚀 Innovation</span>
+                    <span class="tag">📚 Pédagogie</span>
+                    <span class="tag">💎 Excellence</span>
+                </div>
+
+                <h3>Philosophie</h3>
+                <p>Chaque projet est une opportunité de repousser les limites créatives et techniques. Je m'engage à livrer des solutions visuelles qui non seulement répondent aux besoins, mais dépassent les attentes.</p>
+
+                <p>Ma polyvalence me permet d'intervenir à tous les niveaux d'un projet : de la conception stratégique à la réalisation technique, en passant par la direction artistique et la formation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Services</h2>
+        <p class="section-subtitle">Solutions créatives complètes pour vos projets</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🎨 Branding & Identité visuelle</h3>
+                <p>Création de logos, chartes graphiques et univers visuels premium. Développement d'identités de marque cohérentes et mémorables qui reflètent vos valeurs.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>💻 UI/UX & Web</h3>
+                <p>Interfaces modernes, maquettes Figma et landing pages. Design d'expériences utilisateur optimisées, responsive et centrées sur la conversion.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>🎮 3D & Game Assets</h3>
+                <p>Modélisation low-poly, environnements stylisés et assets éducatifs. Création de contenus 3D optimisés pour jeux, visualisation et animation.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>🎬 Vidéo & Motion</h3>
+                <p>Montage professionnel, motion design et formats courts. Production de vidéos pédagogiques, contenus sociaux et animations dynamiques.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>🤖 IA créative</h3>
+                <p>Génération d'images, workflows avancés et automatisation créative. Intégration d'outils IA pour optimiser vos processus de production.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>📚 Éducation & Formation</h3>
+                <p>Cours en ligne, ateliers créatifs et programmes multilingues. Formation aux outils digitaux, design et workflows créatifs modernes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <h2 class="section-title" style="text-align: center;">Travaillons ensemble</h2>
+
+            <div class="contact-intro">
+                <h3>Je suis disponible pour :</h3>
+                <p>Collaborations créatives • Projets design / 3D / vidéo • Missions UI/UX • Formations et ateliers • Accompagnement IA</p>
+            </div>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-method-icon">📧</div>
+                    <div>Email</div>
+                    <a href="mailto:contact@toscani.studio">contact@toscani.studio</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">💼</div>
+                    <div>LinkedIn</div>
+                    <a href="#" target="_blank">Profil LinkedIn</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">📱</div>
+                    <div>Instagram</div>
+                    <a href="#" target="_blank">@toscani.studio</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 24px;">Formulaire de contact</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Toscani Creative Studio. Tous droits réservés.</p>
+        <p style="margin-top: 8px; font-size: 14px;">Creative Director & Multiskilled Digital Artist</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navLinksItems = document.querySelectorAll('.nav-link');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+
+            lastScroll = currentScroll;
+
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.75 && rect.bottom > 0) {
+                    const id = section.getAttribute('id');
+                    navLinksItems.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.expertise-card, .visual-card, .feature-item, .service-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+
+            alert(`Merci ${name} ! Votre message a été envoyé. Je vous répondrai à l'adresse : ${email}`);
+
+            contactForm.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
